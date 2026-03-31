@@ -1,8 +1,20 @@
 import axios from "axios";
 
-const API = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL, // set to your server URL
-  withCredentials: true, // send cookies if you use JWT in cookies
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
 });
 
-export default API;
+// 🔐 auto token attach
+api.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("accessToken");
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+
+  return config;
+});
+
+export default api;
