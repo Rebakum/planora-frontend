@@ -22,12 +22,45 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+planora-frontend/
+├── public/                     # Static assets (images, fonts, icons)
+│   └── logo.png
+├── src/
+│   ├── app/                     # Next.js App Router (Next 13+)
+│   │   ├── layout.tsx           # Main layout (header/footer)
+│   │   ├── page.tsx             # Homepage
+│   │   ├── login/
+│   │   │   └── page.tsx         # Login page
+│   │   ├── register/
+│   │   │   └── page.tsx         # Register page
+│   │   ├── dashboard/
+│   │   │   └── page.tsx         # User Dashboard (protected)
+│   │   └── profile/
+│   │       └── page.tsx         # Profile page
+│   ├── components/              # Reusable UI components
+│   │   ├── Header.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Button.tsx
+│   │   ├── Input.tsx
+│   │   └── ProtectedRoute.tsx   # HOC for auth-protected pages
+│   ├── hooks/                   # Custom React hooks
+│   │   ├── useAuth.ts           # Auth state hook
+│   │   └── useFetch.ts          # API calls helper
+│   ├── context/                 # React context providers
+│   │   └── AuthContext.tsx
+│   ├── lib/                     # Utilities
+│   │   ├── api.ts               # Axios or fetch API setup
+│   │   └── cookies.ts
+│   ├── styles/                  # Global styles / Tailwind or SCSS
+│   │   ├── globals.css
+│   │   └── tailwind.css
+│   └── types/                   # TypeScript interfaces/types
+│       └── index.ts
+├── .env.local                   # API base URL, secrets
+├── next.config.js
+├── tsconfig.json
+├── package.json
+└── README.md
 
 ## Deploy on Vercel
 
